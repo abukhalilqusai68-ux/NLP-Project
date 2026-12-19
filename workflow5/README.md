@@ -1,37 +1,30 @@
-# Chinese Pinyin Converter — Workflow 5
+# Chinese Pinyin — NLP Project
 
-**Student:** Mohammad Zuhair AlAli
-**Course:** Natural Language Processing
+My task is **Workflow 5: Chinese Phonetic Guide**. The program takes Chinese text and shows how to pronounce it using Pinyin.
 
-My part of the project is converting Chinese text into Pinyin (how Chinese words are pronounced).
+I used a **BiLSTM** model for Chinese characters that can have different pronunciations depending on the sentence. For other words, I used the CC-CEDICT dictionary.
 
-Some Chinese characters have more than one pronunciation. I used a **BiLSTM** model to predict the pronunciation from the sentence, and a Chinese dictionary to handle the other words.
+## Data
 
-## Datasets
+- **CPP dataset** from g2pM: 79,117 training sentences, 9,893 validation sentences, and 10,254 test sentences.
+- **CC-CEDICT dictionary**: Chinese words and their Pinyin pronunciations.
 
-- **CPP dataset:** Chinese sentences with the correct pronunciation of a marked character. It has 79,117 training examples, 9,893 validation examples and 10,254 test examples.
-- **CC-CEDICT:** Chinese dictionary with Pinyin pronunciation, used when converting complete sentences.
+The Google Colab notebook downloads both datasets automatically. They are not uploaded separately to GitHub.
 
-Both datasets are in the `data/` folders. The Colab notebook can also download them by itself.
+## How the model works
 
-## Model
+Chinese characters → Embedding (64) → BiLSTM (64) → Dense layer → Pinyin prediction.
 
-1. Convert Chinese characters into numbers.
-2. Use an **Embedding layer** (64 dimensions).
-3. Pass the sentence context through a **Bidirectional LSTM** (64 hidden units in each direction).
-4. Predict the pronunciation using a **Dense layer**.
-5. Combine the prediction with the dictionary to get the full sentence in Pinyin.
-
-The model was trained for **5 epochs** using PyTorch and Adam.
+I trained the model for 5 epochs with PyTorch.
 
 ## Results
 
-| Result | Accuracy |
-| --- | ---: |
-| Most common pronunciation (baseline) | 92.05% |
-| BiLSTM on test data | **97.30%** |
+| Method | Test accuracy |
+|---|---:|
+| Most common pronunciation | 92.05% |
+| BiLSTM | **97.30%** |
 
-These numbers are for predicting the **marked character** in the CPP test set (10,253 eligible examples), not for the accuracy of complete sentences. The saved results are in `neural/metrics.json`.
+This accuracy is for the one labeled character in each CPP test sentence (10,253 eligible examples), **not** for full sentences. The results from training are saved in `metrics.json`.
 
 Example:
 
@@ -40,49 +33,23 @@ Chinese: 银行行长来了。
 Pinyin:  yín háng háng zhǎng lái le。
 ```
 
-## Run on Google Colab (recommended)
+## How to run it
 
-1. Download [Colab_Workflow5_DeepLearning.ipynb](neural/Colab_Workflow5_DeepLearning.ipynb).
-2. Open https://colab.research.google.com and choose **File → Upload notebook**.
-3. Select a GPU from **Runtime → Change runtime type** if available. CPU also works.
-4. Select **Runtime → Run all**.
+1. Download **[Chinese_Pinyin_Colab.ipynb](Chinese_Pinyin_Colab.ipynb)**.
+2. Open [Google Colab](https://colab.research.google.com/) and choose **File → Upload notebook**.
+3. Choose a GPU if one is available, then click **Runtime → Run all**.
+4. After training, you can enter your own Chinese sentence in the example cell.
 
-The notebook downloads the datasets, trains the model and lets you try Chinese sentences. It doesn't need access to our private GitHub repository.
+If you do **not** want to train it again, set `RUN_TRAINING=False` in the notebook and upload the already-trained `cpp_bilstm.pt` when prompted.
 
-## Run the saved model with Python
+## Files
 
-From the `workflow5` folder:
-
-```bash
-pip install -r requirements.txt
-python3 -m neural.infer --text "你好，中国！"
-```
-
-To repeat the training (optional):
-
-```bash
-python3 -m neural.train --data-dir neural/data --epochs 5 --device auto
-```
-
-To run the tests:
-
-```bash
-python3 -m unittest discover -s tests -v
-python3 -m unittest discover -s neural/tests -v
-```
-
-## Main files
-
-- `neural/Colab_Workflow5_DeepLearning.ipynb`: Colab notebook.
-- `neural/train.py`: BiLSTM training and evaluation.
-- `neural/infer.py`: convert Chinese text to Pinyin with the trained model.
-- `neural/checkpoints/cpp_bilstm.pt`: saved model.
-- `neural/metrics.json`: training results.
-- `neural/data/`: CPP dataset and source information.
-- `data/`: CC-CEDICT pronunciation dictionary.
-- `trilingua_phonetic/guide.py`: dictionary Pinyin conversion.
+- `Chinese_Pinyin_Colab.ipynb`: all code, dataset downloading, training, evaluation, and example inputs.
+- `cpp_bilstm.pt`: saved trained model.
+- `metrics.json`: measured training and test results.
+- `README.md`: this explanation.
 
 ## References
 
-- Park, K. and Lee, S. (2020). *g2pM: A Neural Grapheme-to-Phoneme Conversion Package for Mandarin Chinese Based on a New Open Benchmark Dataset*. Interspeech. https://arxiv.org/abs/2004.03136 — CPP dataset, Apache-2.0.
-- CC-CEDICT contributors / MDBG: https://www.mdbg.net/chinese/dictionary?page=cc-cedict — CC BY-SA 4.0.
+- Park, K., & Lee, S. (2020). *g2pM: A Neural Grapheme-to-Phoneme Conversion Package for Mandarin Chinese Based on a New Open Benchmark Dataset*. [Paper](https://arxiv.org/abs/2004.03136), [CPP dataset](https://github.com/kakaobrain/g2pm) (Apache 2.0).
+- [CC-CEDICT](https://www.mdbg.net/chinese/dictionary?page=cc-cedict), CC-CEDICT contributors / MDBG (CC BY-SA 4.0).
