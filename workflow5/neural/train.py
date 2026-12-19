@@ -78,8 +78,10 @@ def restrict(logits,chars,allowed):
 def evaluate(model,data,allowed,majority,labels,batch_size):
     loader=DataLoader(data,batch_size=batch_size,collate_fn=batch)
     model.eval();right=baseline=total=0
+    device=next(model.parameters()).device
     with torch.inference_mode():
         for x,positions,gold,chars in loader:
+            x=x.to(device);positions=positions.to(device)
             predictions=restrict(model(x,positions),chars,allowed).argmax(-1).tolist()
             truths=gold.tolist()
             right+=sum(a==b for a,b in zip(predictions,truths))
@@ -100,19 +102,26 @@ def main():
     p.add_argument("--lr",type=float,default=0.003)
     p.add_argument("--seed",type=int,default=42)
     p.add_argument("--threads",type=int,default=2)
+    p.add_argument("--device",choices=("auto","cpu","cuda"),default="auto",
+                   help="auto selects CUDA if available, otherwise CPU")
     args=p.parse_args()
     random.seed(args.seed);torch.manual_seed(args.seed);torch.set_num_threads(args.threads)
+    if args.device=="cuda" and not torch.cuda.is_available():
+        raise RuntimeError("CUDA requested but no GPU is available")
+    device=torch.device("cuda" if (args.device=="cuda" or (args.device=="auto" and torch.cuda.is_available())) else "cpu")
+    print("Training device:",device,flush=True)
     rows={key:load_cpp(args.data_dir,key) for key in ("train","dev","test")}
     chars,labels,allowed,majority=metadata(rows["train"])
     sets={key:CPPDataset(value,chars,labels,args.radius) for key,value in rows.items()}
     print("Data sizes:",{k:len(v) for k,v in sets.items()},"chars",len(chars),"labels",len(labels),flush=True)
     train=DataLoader(sets["train"],batch_size=args.batch_size,shuffle=True,collate_fn=batch)
-    model=BiLSTM(len(chars),len(labels),args.embed,args.hidden)
+    model=BiLSTM(len(chars),len(labels),args.embed,args.hidden).to(device)
     opt=torch.optim.Adam(model.parameters(),lr=args.lr)
     best=-1;best_weights=None;history=[];start=time.perf_counter()
     for epoch in range(1,args.epochs+1):
         model.train();total_loss=0;samples=0
         for x,positions,gold,targets in train:
+            x=x.to(device);positions=positions.to(device);gold=gold.to(device)
             opt.zero_grad(set_to_none=True)
             prediction=restrict(model(x,positions),targets,allowed)
             loss=nn.functional.cross_entropy(prediction,gold)
@@ -129,7 +138,7 @@ def main():
     test=evaluate(model,sets["test"],allowed,majority,labels,args.batch_size)
     output=Path(args.save);output.parent.mkdir(exist_ok=True,parents=True)
     torch.save({"state_dict":best_weights,"chars":chars,"labels":labels,"allowed":allowed,"majority":majority,"config":{"radius":args.radius,"embed":args.embed,"hidden":args.hidden}},output)
-    result={"source":"https://github.com/kakaobrain/g2pm","dataset":"CPP","split_sizes":{k:len(v) for k,v in sets.items()},"parameter_count":sum(p.numel() for p in model.parameters()),"training_epochs":args.epochs,"seed":args.seed,"history":history,"dev_accuracy":best,"test":test,"seconds":round(time.perf_counter()-start,2)}
+    result={"device":str(device),"source":"https://github.com/kakaobrain/g2pm","dataset":"CPP","split_sizes":{k:len(v) for k,v in sets.items()},"parameter_count":sum(p.numel() for p in model.parameters()),"training_epochs":args.epochs,"seed":args.seed,"history":history,"dev_accuracy":best,"test":test,"seconds":round(time.perf_counter()-start,2)}
     result["original_split_sizes"]={k:len(v) for k,v in rows.items()}
     result["excluded_unseen_labels"]={k:len(rows[k])-len(sets[k]) for k in sets}
     result["accuracy_definition"]="Correct pronunciation predictions for eligible, pre-marked CPP test target Hanzi only (not complete sentences)"

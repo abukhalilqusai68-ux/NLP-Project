@@ -84,3 +84,15 @@ The source-code ZIP contains dataset metadata but **does not bundle** the large 
 ## Deep Learning extension (new)
 
 The trainable NLP implementation is in [`neural/`](neural/README.md): a PyTorch **character embeddings + BiLSTM + classification head** trained from scratch on the official CPP sentence dataset, with a separate train/dev/test evaluation and an optional neural-plus-dictionary inference interface. The lexicon-only `trilingua_phonetic` API above is kept as a baseline for comparison. See [`neural/metrics.json`](neural/metrics.json) for measured accuracy after training.
+
+## Google Colab — no local GPU required
+
+**Recommended for laptops with limited memory:** [Colab_Workflow5_DeepLearning.ipynb](neural/Colab_Workflow5_DeepLearning.ipynb) is a standalone 25-cell Google Colab notebook. It embeds the source code and downloads the **public** CPP and CC-CEDICT datasets, so you do **not** need to clone this **private** GitHub repository from Colab or paste a GitHub access token.
+
+1. While signed into GitHub, open \`workflow5/neural/Colab_Workflow5_DeepLearning.ipynb\` on this branch and **download** the notebook file.
+2. Visit https://colab.research.google.com, select **File → Upload notebook**, and upload the downloaded \`.ipynb\`.
+3. Choose **Runtime → Change runtime type → GPU** if a GPU is available (CPU fallback is supported).
+4. Click **Runtime → Run all** to download datasets, train the model, inspect test accuracy, and try Chinese Pinyin text.
+5. In the last notebook cell, set \`DOWNLOAD_RESULTS=True\` to save the newly trained checkpoint, metrics, and provenance to your device.
+
+The notebook can execute entirely in Colab but requires internet access for **public** dataset downloads. Google Colab GPU availability varies; running it does not automatically merge or push anything to GitHub.
