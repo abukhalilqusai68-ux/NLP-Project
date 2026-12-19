@@ -1,0 +1,13 @@
+{
+  "dataset": "CC-CEDICT",
+  "official_url": "https://www.mdbg.net/chinese/export/cedict/cedict_1_0_ts_utf-8_mdbg.txt.gz",
+  "license": "CC BY-SA 4.0",
+  "date_downloaded_utc": "2026-12-19T22:30:53.252444+00:00",
+  "source_sha256": "ecba87f22082508c3df08bfb74089b8691127fc8688cdf4ba0149af6870551a0",
+  "accepted_entries": 124772,
+  "rejected_entries": 825,
+  "unique_simplified": 120998,
+  "unique_traditional": 122193,
+  "unique_lexicon_keys_both_scripts": 197525,
+  "notice": "Dataset processed on user's connected computer; raw/processed lexicon are not included in this source-code archive. See README for reproducing it."
+}
