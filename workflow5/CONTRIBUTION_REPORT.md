@@ -20,3 +20,7 @@ After the existing Chinese spelling corrector returns its output, call `ChineseP
 ## Caveat
 
 This module is a deterministic dataset-driven baseline. It does **not** involve supervised training or benchmarked sentence-level G2P accuracy; polyphonic disambiguation is approximate and depends on phrase coverage.
+
+## Added Deep Learning implementation
+
+Trained a **PyTorch BiLSTM** polyphonic-character pronunciation classifier from scratch on the **CPP** dataset from the g2pM research project (79,117 train / 9,893 validation / 10,254 test source examples). The classifier predicts numbered Pinyin from the surrounding Hanzi context using character embeddings and a bidirectional LSTM. I added an official train/dev/test evaluation, a training-only majority-pronunciation baseline, reproducible scripts and a hybrid inference interface that combines the neural classifier with the CC-CEDICT dictionary. See `neural/metrics.json` for measured results and `neural/README.md` for limitations and attribution. The model is *not* BERT and the evaluated classification metric is *not* end-to-end sentence pronunciation accuracy.

@@ -80,3 +80,7 @@ The **actual** official CC-CEDICT source was downloaded and preprocessed success
 ```
 
 The source-code ZIP contains dataset metadata but **does not bundle** the large pronunciation lexicon; to run it in any other directory/computer, execute `python3 scripts/download_dataset.py` (Internet access required) or copy the derived data files from that location. See `TEST_RESULTS.md` for the actual row counts and dataset spot checks.
+
+## Deep Learning extension (new)
+
+The trainable NLP implementation is in [`neural/`](neural/README.md): a PyTorch **character embeddings + BiLSTM + classification head** trained from scratch on the official CPP sentence dataset, with a separate train/dev/test evaluation and an optional neural-plus-dictionary inference interface. The lexicon-only `trilingua_phonetic` API above is kept as a baseline for comparison. See [`neural/metrics.json`](neural/metrics.json) for measured accuracy after training.

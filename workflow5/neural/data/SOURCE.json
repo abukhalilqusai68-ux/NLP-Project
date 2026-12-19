@@ -1,0 +1,39 @@
+{
+  "name": "Chinese Polyphone with Pinyin (CPP)",
+  "source": "https://github.com/kakaobrain/g2pm",
+  "upstream_commit": "170526efad0a3ef9b55a9ad4579f73218f9be06c",
+  "license": "Apache-2.0",
+  "citation": "K. Park and S. Lee, g2pM, Interspeech 2020",
+  "files": {
+    "dev.lb": {
+      "bytes": 50422,
+      "sha256": "61d0cbc31e38cddfba8502f73504df95700f85b827c61587cff492b6881e8690",
+      "lines": 9893
+    },
+    "dev.sent": {
+      "bytes": 968815,
+      "sha256": "57add0fe20514112ee93516ad25491ecae649363a291a12b62f31b5dd355273e",
+      "lines": 9893
+    },
+    "test.lb": {
+      "bytes": 52226,
+      "sha256": "1101ba8bb0842b4fe273690c4c1899cdaf656ee1d79ebba4fb8dc10fbcc598f8",
+      "lines": 10254
+    },
+    "test.sent": {
+      "bytes": 1010493,
+      "sha256": "c34e2073b0c7e468b92903b021a7d42bacc87f88ea6c06863e9fa5cdfd727cbe",
+      "lines": 10254
+    },
+    "train.lb": {
+      "bytes": 403243,
+      "sha256": "4476a4cf96046f41e1d826318322f583f39c88fd141604135c6484e36f63c616",
+      "lines": 79117
+    },
+    "train.sent": {
+      "bytes": 7767912,
+      "sha256": "6029a6881e97e79163d0e66879e8c47eb83b6a4e208b3f5622ed2029a160dc39",
+      "lines": 79117
+    }
+  }
+}
