@@ -1,1 +1,2 @@
-# Python 3.10+; standard library only
+torch>=2.2,<3
+numpy>=1.26
