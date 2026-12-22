@@ -149,11 +149,11 @@ The app will open automatically in your browser at `http://localhost:8501`.
 ## 👥 Team Members
 
 This project was developed collaboratively by a team of 5 students:
-- **[Your Name]** — Project Concept, Hybrid Language Detector, Chinese CSC (BiLSTM)
-- **[Member 2]** — Arabic GEC (AraBART)
-- **[Member 3]** — Arabic Diacritization (Tashkeel-Nano ONNX)
-- **[Member 4]** — English GEC (Flan-T5-Base)
-- **[Member 5]** — Chinese Pinyin (Hybrid BiLSTM + CC-CEDICT)
+- **[َQusai riyad]** — Project Concept, Hybrid Language Detector, Chinese CSC (BiLSTM)
+- **[Ziyad fade]** — Arabic GEC (AraBART)
+- **[Hamed azzam]** — Arabic Diacritization (Tashkeel-Nano ONNX)
+- **[Ahmed olimat]** — English GEC (Flan-T5-Base)
+- **[Mohammed zoher]** — Chinese Pinyin (Hybrid BiLSTM + CC-CEDICT)
 
 ---
 
