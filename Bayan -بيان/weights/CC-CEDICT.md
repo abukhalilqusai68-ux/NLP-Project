@@ -5,3 +5,4 @@ by the CC-CEDICT contributors, distributed by MDBG under
 This adaptation uses the same license. The project’s setup_pinyin.py
 filters entries to aligned Hanzi and Pinyin, omits definitions and
 stores simplified, traditional and numbered Pinyin columns in TSV format.
+The common reading tīng for 听 precedes the rare yǐn reading.

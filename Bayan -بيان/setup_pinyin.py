@@ -231,6 +231,12 @@ for line in raw.splitlines():
     if len(trad) == len(num.split()) and len(simp) == len(num.split()) and all(hanzi(c) for c in trad + simp):
         rows.append((simp, trad, num))
 
+# Prefer modern Mandarin ting1 for 听, retaining the rare yin3 reading.
+rare = ("听", "听", "yin3")
+if rare in rows and ("听", "聽", "ting1") in rows:
+    rows.remove(rare)
+    rows.insert(rows.index(("听", "聽", "ting1")) + 1, rare)
+
 out_path = ROOT / "weights" / "cedict_lexicon.tsv.gz"
 with gzip.open(out_path, "wt", encoding="utf-8", newline="") as f:
     w = csv.writer(f, delimiter="\t", lineterminator="\n")
